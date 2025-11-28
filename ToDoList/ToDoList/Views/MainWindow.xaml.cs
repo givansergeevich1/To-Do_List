@@ -30,9 +30,14 @@ namespace ToDoList.Views
         private void AddTask_Click(object sender, RoutedEventArgs e)
         {
             var newTask = new ToDoItem();
-            _tasks.Add(newTask);
-            RefreshView();
-            SaveTasks();
+            var editWindow = new TaskDetailWindow(newTask) { Owner = this };
+
+            if (editWindow.ShowDialog() == true)
+            {
+                _tasks.Add(newTask);
+                RefreshView();
+                SaveTasks();
+            }
         }
 
         private void DeleteTask_Click(object sender, RoutedEventArgs e)
