@@ -35,6 +35,24 @@ namespace ToDoList.Views
             SaveTasks();
         }
 
+        private void DeleteTask_Click(object sender, RoutedEventArgs e)
+        {
+            if (TasksGrid.SelectedItem is ToDoItem task)
+            {
+                if (MessageBox.Show($"Delete '{task.Title}'?", "Confirm",
+                    MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                {
+                    _tasks.Remove(task);
+                    RefreshView();
+                    SaveTasks();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Select a task first");
+            }
+        }
+
         private void RefreshView()
         {
             TasksGrid.ItemsSource = null;
