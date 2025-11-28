@@ -26,5 +26,19 @@ namespace ToDoList.Views
         {
             _dataService.SaveData(_tasks);
         }
+
+        private void AddTask_Click(object sender, RoutedEventArgs e)
+        {
+            var newTask = new ToDoItem();
+            _tasks.Add(newTask);
+            RefreshView();
+            SaveTasks();
+        }
+
+        private void RefreshView()
+        {
+            TasksGrid.ItemsSource = null;
+            TasksGrid.ItemsSource = _tasks;
+        }
     }
 }
