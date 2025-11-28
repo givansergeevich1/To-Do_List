@@ -92,5 +92,11 @@ namespace ToDoList.Views
             TasksGrid.ItemsSource = null;
             TasksGrid.ItemsSource = _tasks;
         }
+
+        protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+        {
+            SaveTasks();
+            base.OnClosing(e);
+        }
     }
 }
