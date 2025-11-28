@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Controls;
 using ToDoList.Models;
 using ToDoList.Services;
 
@@ -56,6 +57,11 @@ namespace ToDoList.Views
             {
                 MessageBox.Show("Select a task first");
             }
+        }
+
+        private void OnCellEdit(object sender, DataGridCellEditEndingEventArgs e)
+        {
+            SaveTasks();
         }
 
         private void OnTaskDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)

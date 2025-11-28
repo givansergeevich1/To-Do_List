@@ -21,6 +21,7 @@
                   CanUserAddRows="False"
                   RowHeight="35"
                   GridLinesVisibility="All"
+                  CellEditEnding="OnCellEdit"
                   MouseDoubleClick="OnTaskDoubleClick">
 
             <DataGrid.Columns>
