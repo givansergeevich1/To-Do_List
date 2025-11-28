@@ -58,6 +58,19 @@ namespace ToDoList.Views
             }
         }
 
+        private void OnTaskDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (TasksGrid.SelectedItem is ToDoItem task)
+            {
+                var editWindow = new TaskDetailWindow(task) { Owner = this };
+                if (editWindow.ShowDialog() == true)
+                {
+                    RefreshView();
+                    SaveTasks();
+                }
+            }
+        }
+
         private void RefreshView()
         {
             TasksGrid.ItemsSource = null;

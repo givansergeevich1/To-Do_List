@@ -20,7 +20,8 @@
                   AutoGenerateColumns="False"
                   CanUserAddRows="False"
                   RowHeight="35"
-                  GridLinesVisibility="All">
+                  GridLinesVisibility="All"
+                  MouseDoubleClick="OnTaskDoubleClick">
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Created" 
