@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using ToDoList.Models;
@@ -21,11 +22,20 @@ namespace ToDoList.Views
         {
             _tasks = _dataService.LoadData();
             TasksGrid.ItemsSource = _tasks;
+            UpdateStatus();
         }
 
         private void SaveTasks()
         {
             _dataService.SaveData(_tasks);
+            UpdateStatus();
+        }
+
+        private void UpdateStatus()
+        {
+            int total = _tasks.Count;
+            int completed = _tasks.Count(t => t.IsCompleted);
+            StatusText.Text = $"Tasks: {total} | Done: {completed} | Left: {total - completed}";
         }
 
         private void AddTask_Click(object sender, RoutedEventArgs e)
