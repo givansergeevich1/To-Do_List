@@ -30,5 +30,12 @@ namespace ToDoList.Services
                 return new List<ToDoItem>();
             }
         }
+
+        public void SaveData(List<ToDoItem> items)
+        {
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(items, options);
+            File.WriteAllText(_filePath, json);
+        }
     }
 }
